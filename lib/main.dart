@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
-
-import 'screen/home.dart';
+import 'screen/item.dart';
 
 void main() {
-  runApp(
-    MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("CET App my203"),
-          backgroundColor: const Color.fromARGB(255, 255, 0, 0),
-          centerTitle: true,
-        ),
-        body: const Home(),
-      ),
-    ),
-  );
+  runApp(const MyApp());
 }
 
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false, // เพิ่มบรรทัดนี้จะซ่อนแถบ DEBUG
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text("CET App ID:203"),
+          backgroundColor: const Color.fromARGB(255, 150, 255, 246),
+          centerTitle: true,
+        ),
+        body: const Item(), // <-- เรียกใช้ Item ที่ import มา
+      ),
+    );
+  }
+}

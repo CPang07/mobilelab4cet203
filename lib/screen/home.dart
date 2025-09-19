@@ -5,67 +5,94 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // รูปที่ 1 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/1.png",
-                width: 200,
-                height: 200,
-              ),
-              const SizedBox(height: 15),
-              const Text(
-                "ไข่กะทะ",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("หน้าหลัก"),
+        backgroundColor: const Color.fromARGB(255, 150, 255, 246),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
 
-          const SizedBox(height: 15), // ระยะห่างระหว่างภาพ
+            // TextButton 
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: const Color.fromARGB(255, 170, 72, 255),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              onPressed: () {
+                print("TextButton clicked!");
+              },
+              child: const Text(
+                "TextButton",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+            ),
 
-          // รูปที่ 2 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/6.png",
-                width: 200,
-                height: 200,
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                "พิซซ่า",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
+            const SizedBox(height: 10),
 
-          const SizedBox(height: 15), // ระยะห่างระหว่างภาพ
+            // FilledButton 
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 114, 202, 253),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              onPressed: () {
+                print("FilledButton clicked!");
+              },
+              child: const Text(
+                "FilledButton",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+            ),
 
-          // รูปที่ 3 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/7.png",
-                width: 200,
-                height: 200,
+            const SizedBox(height: 10),
+
+            // OutlinedButton 
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Color.fromARGB(255, 255, 174, 60), width: 3),
+                backgroundColor: const Color.fromARGB(255, 255, 255, 143),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
               ),
-              const SizedBox(height: 15),
-              const Text(
-                "ก๋วยเตี๋ยว",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              onPressed: () {
+                print("OutlinedButton clicked!");
+              },
+              child: const Text(
+                "OutlinedButton",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
               ),
-            ],
-          ),
-        ],
+            ),
+
+            const SizedBox(height: 10),
+
+            // ElevatedButton 
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 255, 72, 72),
+                elevation: 8, // ใส่เงา
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              onPressed: () {
+                print("ElevatedButton clicked!");
+              },
+              child: const Text(
+                "ElevatedButton",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
